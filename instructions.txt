@@ -1,0 +1,20 @@
+# For Setup and Run ensure you are in the root directory of repository:
+
+## Setup
+Install core requirements:
+        python3 -m venv .env
+        .env/bin/pip3 install -r requirements.txt
+
+Install the following packages in system to have a banner in verbose mode: [OPTIONAL]
+        jp2a
+        lolcat
+
+## Run
+Analyze example c source file:
+        .env/bin/python3 src/main.py -v src/examples/example.c
+
+Get help:
+        .env/bin/python3 src/main.py -h
+
+## Notes
+The report is generated in the root directory of repository as report.pdf.

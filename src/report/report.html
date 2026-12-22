@@ -1,0 +1,166 @@
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link href="report.css" rel="stylesheet">
+    <title>Vulnerability Report - {{ output.flags.file }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      @page {
+        @bottom-right {
+          content: "{{ output.date }}";
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <article id="cover">
+      <div class ="content">
+        <img src="images/C Sec.png" alt="Logo" class="logo">
+        <h4>Application Security</h4>
+        <h2>Vulnerability Report</h2>
+        <div id="team-info">
+          <h4><strong>Team:</strong></h4>
+          <ul>
+              <li>Gabriel Pereira</li>
+              <li>Gustavo Lima</li>
+              <li>Guilherme Oliveira</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article id="contents">
+      <h3>Table of contents</h3>
+      <ul>
+        <li><a href="#dashboard-title"></a></li>
+        <li><a href="#vuln_assess"></a></li>
+        <li><a href="#vuln_details"></a></li>
+        <li><a href="#consequences_assessment"></a></li>
+      </ul>
+
+    </article>
+
+    <article id="dashboard">
+      <h3 id="dashboard-title">Dashboard</h3>
+
+      <section>
+        <h4>Files</h4>
+          <p>
+          {% for f in output.files %}
+              > {{ f }}{% if not loop.last %}<br>{% endif %}
+          {% endfor %}
+          </p>
+      </section>
+
+      <section id="findings">
+        <h4>Findings Breakdown Table</h4>
+        <dl>
+          <dt>Critical issues</dt>
+          <dd> {{ output.count.critical_count }}</dd>
+          <dt>High issues</dt>
+          <dd> {{ output.count.high_count }}</dd>
+          <dt>Medium issues</dt>
+          <dd> {{ output.count.medium_count }}</dd>
+          <dt>Low issues</dt>
+          <dd> {{ output.count.low_count }}</dd>
+          <dt><strong>Total issues</strong></dt>
+          <dd><strong>{{ output.total_flags }}</strong></dd>
+        </dl>
+      </section>
+      
+      <section id="ligatures">
+        <h4>Category Breakdown</h4> 
+          <div class="chart_container">
+              <img src="images/dashboard.png" alt="Chart" class="chart">
+          </div>
+      </section>
+    </article>
+
+    <article id="assess">
+    <h3 id="vuln_assess">Vulnerabilities Summary</h3>
+      <p>
+          This section outlines the vulnerabilities identified during the static analysis of the source code. Each vulnerability is categorized by its ID, location, and a brief explanation to support remediation efforts.
+      </p>
+
+      <table class="table table-bordered table-striped" style="margin-top: 20px;">
+          <thead>
+              <tr>
+                  <th style="text-align: center;">Vulnerability ID</th>
+                  <th style="text-align: center;">File</th>
+                  <th style="text-align: center;">Line Number</th>
+                  <th style="text-align: center;">Description</th>
+              </tr>
+          </thead>
+          <tbody>
+              {% for f in output.flags %}
+              <tr>
+                  <td style="text-align: center;">{{ f.name }}</td>
+                  <td style="text-align: center;">{{ f.file }}</td>
+                  <td style="text-align: center;">{{ f.line }}</td>
+                  <td>{{ f.details }}</td>
+              </tr>
+              {% endfor %}
+          </tbody>
+      </table>
+    </article>
+
+    <article id="details">
+      <h3 id="vuln_details">Vulnerabilities Details</h3>
+          {% for f in output.flags %}
+          <div class="entry">
+            <div class="detail-row">
+              <dt>Common Weakness Enumeration ID</dt>
+              <dd>{{ f.name }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Designation</dt>
+              <dd> {{ f.designation }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Affected Resources</dt>
+              <dd> {{ f.affected }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Likelihood Of Exploit </dt>
+              <dd> {{ f.risk }}</dd>
+            </div>
+            <div class="detail-row"> 
+              <dt>Description</dt> 
+              <dd> {{ f.description }}</dd>
+            </div> 
+            <div class="detail-row">
+              <dt>Vulnerability detail</dt>
+              <dd> {{ f.details }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Line of the vulnerability</dt>
+              <dd> {{ f.line }}</dd>
+            </div>
+          </div>
+          {% endfor %}
+    </article>
+
+    <article id="consequences">
+      <h3 id="consequences_assessment">Vulnerabilities Assessment</h3>
+        {% for f in output.flags %}
+          <h4><u>CWE-{{f.name}}</u> - {{f.designation}}</h4>
+          <div class="entry">
+            {% for consequence in f.consequences %}
+              <div class="block">
+                <div class="detail-row">
+                  <dt>Impact</dt>
+                  <dd>{{ consequence.impact }}</dd>
+                  <dt>Details</dt>
+                  <dd>{{ consequence.details }}</dd>
+                  <dt>Scope</dt>
+                  <dd>{{ consequence.scope }}</dd>
+                </div>
+              </div>
+            {% endfor %}
+
+          </div>
+        {% endfor %}
+    </article>
+  </body>
+</html>
